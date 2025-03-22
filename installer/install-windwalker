@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+export TARGET_MACHINE=windwalker
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+
+export VAULT_DIR="$script_dir/../packages/key-vault/keys"
+export VAULT_KEY="$VAULT_DIR/wyvern.key.age"
+
+. "$script_dir/../packages/scripts/run-ssh-patcher.sh"
+
+. "$script_dir/../packages/scripts/run-installer.sh"
+
+cp -rv "$script_dir/../packages/rpi4-uefi-firmware/*" /mnt/boot/
+
+echo "ready to boot ..."

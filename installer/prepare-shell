@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+exec nix-shell -p rage disko cryptsetup openssl parted git gptfdisk e2fsprogs dosfstools efibootmgr mc
